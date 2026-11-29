@@ -1,0 +1,28 @@
+[package]
+name = "modrinth-version-cli"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight, fast, interactive CLI for managing and deleting Modrinth project versions"
+license = "MIT"
+repository = "https://github.com/GerGerApex1/modrinth-project-version-manager"
+readme = "README.md"
+
+[[bin]]
+name = "mr-cli"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+console = "0.15"
+dirs = "6.0"
+inquire = "0.7"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
